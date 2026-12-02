@@ -10,6 +10,7 @@ interface Env {
   RESEND_FROM_EMAIL?: string;
   RESEND_REPLY_TO?: string;
   CONTACT_ADMIN_EMAIL?: string;
+  SEND_CUSTOMER_AUTO_REPLY?: string;
 }
 
 const CORS_HEADERS = {
@@ -60,6 +61,7 @@ export const onRequest: PagesFunction<Env> = async (context) => {
       RESEND_FROM_EMAIL: env.RESEND_FROM_EMAIL,
       RESEND_REPLY_TO: env.RESEND_REPLY_TO,
       CONTACT_ADMIN_EMAIL: env.CONTACT_ADMIN_EMAIL,
+      SEND_CUSTOMER_AUTO_REPLY: env.SEND_CUSTOMER_AUTO_REPLY,
       IS_LOCAL_DEV: false,
     });
 

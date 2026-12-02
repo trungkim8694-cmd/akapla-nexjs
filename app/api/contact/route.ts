@@ -18,6 +18,7 @@ export async function POST(req: Request) {
       RESEND_FROM_EMAIL: process.env.RESEND_FROM_EMAIL,
       RESEND_REPLY_TO: process.env.RESEND_REPLY_TO,
       CONTACT_ADMIN_EMAIL: process.env.CONTACT_ADMIN_EMAIL,
+      SEND_CUSTOMER_AUTO_REPLY: process.env.SEND_CUSTOMER_AUTO_REPLY,
       IS_LOCAL_DEV: process.env.NODE_ENV !== "production",
     });
 

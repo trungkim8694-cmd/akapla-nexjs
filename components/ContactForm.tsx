@@ -97,7 +97,7 @@ export default function ContactForm() {
           お問い合わせを受け付けました
         </h2>
         <p className="text-sm text-slate-700 leading-relaxed max-w-lg mx-auto">
-          お問い合わせいただき誠にありがとうございます。ご入力いただいたメールアドレス宛に受付確認メールをお送りいたしました。内容を確認のうえ、日本語担当より順次ご連絡いたします。
+          お問い合わせいただき誠にありがとうございます。内容を確認のうえ、日本語担当より順次ご連絡いたします。
         </p>
         <div className="pt-3">
           <button

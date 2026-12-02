@@ -15,6 +15,7 @@ export interface ContactEnv {
   RESEND_FROM_EMAIL?: string;
   RESEND_REPLY_TO?: string;
   CONTACT_ADMIN_EMAIL?: string;
+  SEND_CUSTOMER_AUTO_REPLY?: string;
   IS_LOCAL_DEV?: boolean;
 }
 
@@ -232,13 +233,15 @@ export async function processContactInquiry(
     }
   }
 
-  // 2. Send Confirmation Email via Resend API
+  // 2. Send Inquiry Email via Resend API (Admin inbox by default; customer auto-reply opt-in via SEND_CUSTOMER_AUTO_REPLY=true)
   if (hasResend) {
     const fromEmail = env.RESEND_FROM_EMAIL || "AKAPLA <info@aka-pla.com>";
+    const adminEmail = env.CONTACT_ADMIN_EMAIL || "info@aka-pla.com";
     const replyTo = env.RESEND_REPLY_TO || "info@aka-pla.com";
+    const sendCustomerAutoReply = env.SEND_CUSTOMER_AUTO_REPLY === "true";
 
     try {
-      const resendRes = await fetch("https://api.resend.com/emails", {
+      const adminRes = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: {
           Authorization: `Bearer ${env.RESEND_API_KEY}`,
@@ -246,10 +249,10 @@ export async function processContactInquiry(
         },
         body: JSON.stringify({
           from: fromEmail,
-          to: [email],
-          reply_to: replyTo,
-          subject: "【AKAPLA】お問い合わせを受け付けました",
-          html: buildCustomerConfirmationHtml({
+          to: [adminEmail],
+          reply_to: email,
+          subject: `【AKAPLAお問い合わせ】${companyName} ${contactName}様（${category}）`,
+          html: buildAdminEmailHtml({
             companyName,
             contactName,
             email,
@@ -260,14 +263,13 @@ export async function processContactInquiry(
         }),
       });
 
-      if (!resendRes.ok) {
-        const resendErr = await resendRes.text();
-        errors.push(`Resend customer email error (${resendRes.status}): ${resendErr.slice(0, 200)}`);
+      if (!adminRes.ok) {
+        const adminErr = await adminRes.text();
+        errors.push(`Resend admin email error (${adminRes.status}): ${adminErr.slice(0, 200)}`);
       }
 
-      // Optional admin notification email
-      if (env.CONTACT_ADMIN_EMAIL) {
-        const adminRes = await fetch("https://api.resend.com/emails", {
+      if (sendCustomerAutoReply) {
+        const resendRes = await fetch("https://api.resend.com/emails", {
           method: "POST",
           headers: {
             Authorization: `Bearer ${env.RESEND_API_KEY}`,
@@ -275,10 +277,10 @@ export async function processContactInquiry(
           },
           body: JSON.stringify({
             from: fromEmail,
-            to: [env.CONTACT_ADMIN_EMAIL],
-            reply_to: email,
-            subject: `【AKAPLA新規相談】${companyName} ${contactName}様（${category}）`,
-            html: buildAdminEmailHtml({
+            to: [email],
+            reply_to: replyTo,
+            subject: "【AKAPLA】お問い合わせを受け付けました",
+            html: buildCustomerConfirmationHtml({
               companyName,
               contactName,
               email,
@@ -289,9 +291,9 @@ export async function processContactInquiry(
           }),
         });
 
-        if (!adminRes.ok) {
-          const adminErr = await adminRes.text();
-          console.error("Resend admin copy error:", adminErr.slice(0, 200));
+        if (!resendRes.ok) {
+          const resendErr = await resendRes.text();
+          console.error("Resend customer auto-reply error:", resendErr.slice(0, 200));
         }
       }
     } catch (err) {
