@@ -1,20 +1,31 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# AKAPLA (https://www.aka-pla.com)
 
-# Run and deploy your AI Studio app
+日越B2B製造・サプライチェーンパートナー **AKAPLA（TQC株式会社 運営）** の公式コーポレートサイト（Next.js 16 + Tailwind CSS v4 + Cloudflare Pages 構成）。
 
-This contains everything you need to run your app locally.
+## ローカル開発
 
-View your app in AI Studio: https://ai.studio/apps/drive/1Ts0tg0_PoDp8CTVJP4kCxupwXlWI9s4r
+```bash
+npm install
+npm run dev
+```
 
-## Run Locally
+`http://localhost:3000` で確認できます。お問い合わせAPI (`/api/contact`) はローカルでは `app/api/contact/route.ts` が動作します。
 
-**Prerequisites:**  Node.js
+## Cloudflare Pages ビルド
 
+```bash
+npm run build:cf
+```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+- **Build command:** `npm run build:cf`
+- **Build output directory:** `out`
+- **Functions:** `functions/api/contact.ts` が自動的に `/api/contact` としてデプロイされます。
+
+### 必要な環境変数（Cloudflare Pages Settings > Environment variables）
+
+- `TELEGRAM_BOT_TOKEN`
+- `TELEGRAM_CHAT_ID`
+- `RESEND_API_KEY`
+- `RESEND_FROM_EMAIL` (例: `AKAPLA <info@aka-pla.com>`)
+- `RESEND_REPLY_TO` (例: `info@aka-pla.com`)
+- `CONTACT_ADMIN_EMAIL` (例: `info@aka-pla.com` — 任意、管理者控えメール送付先)

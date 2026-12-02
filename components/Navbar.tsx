@@ -1,76 +1,195 @@
-
 "use client";
 
-import React, { useState, useEffect } from 'react';
-import { Language, translations } from '../translations';
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  Menu,
+  X,
+  Phone,
+  Mail,
+  FileText,
+  Building2,
+  ArrowRight,
+} from "lucide-react";
+import { COMPANY_INFO, NAV_LINKS } from "@/lib/site-data";
 
-interface Props {
-  lang: Language;
-  toggleLanguage: () => void;
-}
-
-const Navbar: React.FC<Props> = ({ lang, toggleLanguage }) => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const t = translations[lang].nav;
+export default function Navbar() {
+  const pathname = usePathname();
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    setMobileOpen(false);
+  }, [pathname]);
 
-  const scrollToTop = (e: React.MouseEvent) => {
-    e.preventDefault();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const isActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(`${href}/`);
   };
 
   return (
-    <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-white/95 backdrop-blur-md shadow-sm py-3' : 'bg-transparent py-5'}`}>
-      <div className="container mx-auto px-6 flex justify-between items-center">
-        <a 
-          href="#home" 
-          onClick={scrollToTop}
-          className="flex items-center space-x-2 cursor-pointer group"
-        >
-          <span className={`text-2xl font-bold tracking-tighter transition-colors ${isScrolled ? 'text-blue-900' : 'text-white md:text-blue-900'}`}>
-            AKAPLA
-          </span>
-          <div className="hidden md:block w-1 h-6 bg-red-600"></div>
-          <span className={`hidden md:block text-xs font-semibold uppercase tracking-widest ${isScrolled ? 'text-slate-500' : 'text-slate-300'}`}>
-            {t.bridge}
-          </span>
-        </a>
-
-        <div className="flex items-center space-x-4 md:space-x-8">
-          <div className="hidden lg:flex items-center space-x-8 mr-4">
-            <a href="#about" className={`font-medium hover:text-red-600 transition-colors ${isScrolled ? 'text-slate-700' : 'text-white'}`}>{t.about}</a>
-            <a href="#process" className={`font-medium hover:text-red-600 transition-colors ${isScrolled ? 'text-slate-700' : 'text-white'}`}>{t.process}</a>
+    <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+      {/* Top Corporate Trust Bar */}
+      <div className="bg-slate-900 text-slate-300 text-xs border-b border-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center flex-wrap gap-x-5 gap-y-1">
+            <span className="inline-flex items-center gap-1.5 text-slate-100 font-medium">
+              <Building2 className="w-3.5 h-3.5 text-red-400 shrink-0" />
+              <span>日越B2B製造パートナー｜運営：TQC株式会社</span>
+            </span>
+            <a
+              href={`tel:${COMPANY_INFO.japan.phoneHref}`}
+              className="hidden sm:inline-flex items-center gap-1.5 hover:text-white transition-colors"
+            >
+              <Phone className="w-3.5 h-3.5 text-slate-400" />
+              <span>東京窓口：{COMPANY_INFO.japan.phoneDisplay}</span>
+            </a>
+            <a
+              href={`tel:${COMPANY_INFO.vietnam.phoneHref}`}
+              className="hidden lg:inline-flex items-center gap-1.5 hover:text-white transition-colors"
+            >
+              <Phone className="w-3.5 h-3.5 text-slate-400" />
+              <span>ベトナム直通：{COMPANY_INFO.vietnam.phoneDisplay}</span>
+            </a>
           </div>
-          
-          <button 
-            onClick={toggleLanguage}
-            className={`flex items-center space-x-1 px-3 py-1.5 rounded-full border transition-all text-[10px] md:text-xs font-bold ${
-              isScrolled 
-                ? 'border-slate-200 text-slate-700 hover:bg-slate-50' 
-                : 'border-white/20 text-white hover:bg-white/10'
-            }`}
-          >
-            <span className={lang === 'JP' ? 'text-red-500' : 'opacity-40'}>JP</span>
-            <span className="opacity-20">•</span>
-            <span className={lang === 'EN' ? 'text-red-500' : 'opacity-40'}>EN</span>
-            <span className="opacity-20">•</span>
-            <span className={lang === 'VN' ? 'text-red-500' : 'opacity-40'}>VN</span>
-          </button>
 
-          <a href="#rfq" className="bg-red-600 hover:bg-red-700 text-white px-4 md:px-6 py-2.5 rounded-full text-xs md:text-sm font-bold shadow-lg shadow-red-200 transition-all transform hover:scale-105 whitespace-nowrap">
-            {t.rfq}
-          </a>
+          <div className="flex items-center gap-4">
+            <a
+              href={`mailto:${COMPANY_INFO.email}`}
+              className="hidden md:inline-flex items-center gap-1.5 hover:text-white transition-colors"
+            >
+              <Mail className="w-3.5 h-3.5 text-slate-400" />
+              <span>{COMPANY_INFO.email}</span>
+            </a>
+            <a
+              href="/company-profile.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-slate-200 hover:text-white font-medium transition-colors"
+            >
+              <FileText className="w-3.5 h-3.5 text-red-400" />
+              <span>会社案内PDF</span>
+            </a>
+          </div>
         </div>
       </div>
-    </nav>
-  );
-};
 
-export default Navbar;
+      {/* Main Navigation Row */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 md:h-[72px]">
+          <Link
+            href="/"
+            className="flex items-center gap-3 group shrink-0"
+            aria-label="AKAPLA トップページ"
+          >
+            <span className="text-2xl font-black tracking-tight text-blue-950 group-hover:text-blue-800 transition-colors">
+              AKAPLA
+            </span>
+            <span className="w-1 h-6 bg-red-600 rounded-xs" aria-hidden="true" />
+            <span className="hidden sm:flex flex-col leading-tight">
+              <span className="text-[11px] font-bold text-slate-700 tracking-wide">
+                ベトナム製造パートナー
+              </span>
+              <span className="text-[10px] text-slate-500">
+                日本品質 × ベトナム製造力
+              </span>
+            </span>
+          </Link>
+
+          {/* Desktop Links */}
+          <nav
+            className="hidden lg:flex items-center gap-1"
+            aria-label="メインナビゲーション"
+          >
+            {NAV_LINKS.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`px-3 py-2 rounded-md text-sm font-medium transition-colors whitespace-nowrap ${
+                    active
+                      ? "text-blue-900 bg-blue-50 font-bold"
+                      : "text-slate-700 hover:text-blue-900 hover:bg-slate-50"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Desktop CTA + Mobile Toggle */}
+          <div className="flex items-center gap-3">
+            <Link
+              href="/contact"
+              className="hidden sm:inline-flex items-center gap-1.5 bg-red-600 hover:bg-red-700 text-white text-sm font-bold px-5 py-2.5 rounded-md shadow-xs transition-colors whitespace-nowrap"
+            >
+              <span>お問い合わせ</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              className="lg:hidden inline-flex items-center justify-center p-2 rounded-md text-slate-700 hover:text-blue-900 hover:bg-slate-100 transition-colors"
+              aria-expanded={mobileOpen}
+              aria-label="メニューを開く"
+            >
+              {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <div className="lg:hidden border-t border-slate-200 bg-white shadow-lg">
+          <nav
+            className="max-w-7xl mx-auto px-4 py-4 space-y-1"
+            aria-label="モバイルナビゲーション"
+          >
+            {NAV_LINKS.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`block px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
+                    active
+                      ? "bg-blue-50 text-blue-900 font-bold"
+                      : "text-slate-700 hover:bg-slate-50"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+            <div className="pt-3 mt-3 border-t border-slate-100 space-y-2.5">
+              <Link
+                href="/contact"
+                className="flex items-center justify-center gap-2 w-full bg-red-600 hover:bg-red-700 text-white font-bold text-sm py-3 rounded-lg transition-colors"
+              >
+                <span>お問い合わせ・ご相談</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <a
+                href="/company-profile.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 w-full border border-slate-300 text-slate-700 font-semibold text-sm py-2.5 rounded-lg hover:bg-slate-50 transition-colors"
+              >
+                <FileText className="w-4 h-4 text-red-600" />
+                <span>会社案内PDFをダウンロード</span>
+              </a>
+              <div className="pt-2 text-xs text-slate-500 space-y-1 px-1">
+                <p>東京窓口：{COMPANY_INFO.japan.phoneDisplay}</p>
+                <p>ベトナム直通：{COMPANY_INFO.vietnam.phoneDisplay}</p>
+              </div>
+            </div>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}

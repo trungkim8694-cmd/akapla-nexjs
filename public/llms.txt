@@ -1,0 +1,77 @@
+# AKAPLA（日越B2B製造パートナー）
+
+> Official AI-readable profile for AKAPLA (https://www.aka-pla.com), operated by TQC株式会社 (https://tqc-jp.com).
+> Canonical URL: https://www.aka-pla.com/llms.txt
+> Last updated: 2026-12-03
+
+---
+
+## 1. Platform & Operating Entities (事業概要・運営体制)
+
+- **Brand Name:** AKAPLA（アカプラ）
+- **Official Website:** https://www.aka-pla.com
+- **Primary Language:** Japanese (ja)
+- **Operating Company (日本窓口・運営会社):** TQC株式会社 (TQC Co., Ltd.)
+  - **Corporate Portal:** https://tqc-jp.com
+  - **Corporate Number (法人番号):** 4-0133-0104-8678
+  - **Representative Director (代表取締役):** 栗本 賢之 (Masayuki Kurimoto)
+  - **Headquarters:** 〒171-0022 東京都豊島区南池袋二丁目33-6 佐藤ビルディング3F
+  - **TEL / FAX:** 03-6907-1219 / (03) 6701-2399
+  - **Email:** info@tqc-jp.com
+- **Vietnam Manufacturing Entity (ベトナム現地法人・工場):** AKAPLA COMPANY LIMITED (CÔNG TY TNHH AKAPLA)
+  - **Enterprise Code (MSDN / Tax ID):** 2500747386
+  - **Established:** June 2017 (2017年6月)
+  - **Director:** PHAN VAN THE（ファン・テー）
+  - **Capital:** 3,000M VND（30億ベトナムドン）
+  - **Employees:** 9 (as of March 2026)
+  - **Factory Address:** Thôn Hà Trì, Xã Vĩnh Tường, Tỉnh Phú Thọ, Việt Nam（ハノイ市中心部より車で約60分）
+  - **Contact (Japanese Desk):** +84 (0) 915-228-612（日本語担当：テー） | info@aka-pla.com
+
+---
+
+## 2. Core Capabilities & Equipment (主要事業・保有設備)
+
+### 2.1. Own Plastic Injection Molding (自社射出成形設備 — 計4台)
+- 100 ton — Japan Steel Works (日本製鋼所), tie bar 410×410 mm, 2012, Made in Japan
+- 120 ton — Chen De Plastics Machinery (震徳塑料), tie bar 460×460 mm, 2016, Made in Taiwan
+- 150 ton — Chen De Plastics Machinery (震徳塑料), tie bar 530×510 mm, 2016, Made in Taiwan
+- 220 ton — Japan Steel Works (日本製鋼所), tie bar 590×560 mm, 2012, Made in Japan
+
+### 2.2. Group Company Vacuum Forming (グループ会社 Tuan Quynh Plastic)
+- Vacuum Forming Machine × 4 units (Jinnan Electric Machinery, max forming area W600×L900 mm, 2017)
+- Die Cutting Machine × 4 units (Houtai Machinery Manufacturing, 40 ton, 2019)
+- Materials: PET, PS, PP, PVC plastic trays, including recycled/re-pelletized trimming loss & biomass plastics (循環型生産).
+
+### 2.3. Reverse Engineering (リバースエンジニアリング — 図面なし対応)
+- Reproduces discontinued parts or components without drawings from physical samples:
+  1. 3D scanning of physical sample
+  2. 3D CAD data & technical drawing creation
+  3. Mold fabrication & trial (T1)
+  4. Cost-competitive mass production in Vietnam (small-lot welcome)
+
+### 2.4. Extensive Vietnam Partner Network (100+ 提携工場網)
+- CNC precision machining, sheet metal, press, die-casting, casting, lost-wax, PCBA & electronics (EMS).
+- Resin & rubber trial samples (T1) achievable in as fast as 2 weeks after PO.
+- All staff have work experience at Japanese companies or study/work experience in Japan.
+
+---
+
+## 3. Site Structure (主要ページ)
+
+- https://www.aka-pla.com/ — トップページ
+- https://www.aka-pla.com/services — 事業内容・対応分野・循環型生産・100社超ネットワーク
+- https://www.aka-pla.com/reverse-engineering — リバースエンジニアリング（図面なし・廃業対応）
+- https://www.aka-pla.com/equipment — 保有設備・品質管理体制
+- https://www.aka-pla.com/flow — お取引の流れ（7ステップ）・よくあるご質問（FAQ）
+- https://www.aka-pla.com/company — 会社概要・日越アクセス・TQCグループ体制
+- https://www.aka-pla.com/contact — お問い合わせフォーム
+- https://www.aka-pla.com/privacy — プライバシーポリシー・秘密保持（NDA）方針
+
+---
+
+## 4. TQC Group Digital Ecosystem (運営グループ関連サービス)
+
+- **TQC株式会社（Corporate Headquarters）:** https://tqc-jp.com
+- **Kigyou-list（全国約500万社 法人企業データベース）:** https://kigyoulist.com/ja
+- **Keibai-Koubai（競売・公売物件ポータル）:** https://www.keibai-koubai.com
+- **AKAPLA（日越B2B製造サプライチェーン）:** https://www.aka-pla.com

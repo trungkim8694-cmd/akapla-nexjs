@@ -1,23 +1,24 @@
 @import "tailwindcss";
 
-:root {
-  --foreground-rgb: 15, 23, 42;
-  --background-start-rgb: 255, 255, 255;
-  --background-end-rgb: 248, 250, 252;
-}
-
-body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+@theme inline {
+  --font-sans: var(--font-noto-sans-jp), var(--font-inter), "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 @layer base {
   html {
+    scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
   }
+
+  body {
+    background-color: #ffffff;
+    color: #0f172a;
+    font-feature-settings: "palt" 1;
+    overflow-x: hidden;
+  }
+}
+
+.jp-keep-phrase {
+  word-break: auto-phrase;
 }

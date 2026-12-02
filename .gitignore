@@ -1,8 +1,12 @@
 .env
 .env.local
 .env.*
+!.env.example
 node_modules/
 dist/
 build/
+out/
+.cf-tmp-api/
 .DS_Store
 .next/
+*.tsbuildinfo
